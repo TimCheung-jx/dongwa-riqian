@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fdf6ec">
+  <title>懂娃日签 · 每天更懂孩子一点</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <div id="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark">☀️</span>
+        <span class="brand-name">懂娃日签</span>
+        <span id="streak-badge" class="streak-badge" title="连续点亮天数"></span>
+      </div>
+      <button id="btn-family" class="ghost-btn" type="button">🏠 家庭档案</button>
+    </header>
+
+    <nav id="child-tabs" class="child-tabs" aria-label="选择孩子"></nav>
+
+    <main id="card-area" class="card-area"></main>
+
+    <footer class="app-footer">
+      <div class="day-nav">
+        <button id="btn-prev" class="day-btn" type="button" aria-label="前一天">‹</button>
+        <div class="day-center">
+          <span id="day-label" class="day-label"></span>
+          <button id="btn-today" class="today-btn" type="button">回到今天</button>
+        </div>
+        <button id="btn-next" class="day-btn" type="button" aria-label="后一天">›</button>
+      </div>
+      <button id="btn-fav" class="fav-btn" type="button">♡ 收藏这张日签</button>
+      <div class="action-row">
+        <button id="btn-save" class="half-btn" type="button">⬇️ 保存图片</button>
+        <button id="btn-share" class="half-btn" type="button">↗️ 分享</button>
+      </div>
+      <div class="fb-row" id="fb-row">
+        <span class="fb-label">这张日签对你有用吗？</span>
+        <button id="btn-fb-yes" class="fb-btn" type="button">👍 有用</button>
+        <button id="btn-fb-no" class="fb-btn" type="button">👎 没帮助</button>
+      </div>
+      <p class="footer-note">
+        <button id="btn-note" class="link-btn" type="button">关于日签内容</button>
+        <span>·</span>
+        <button id="btn-archive" class="link-btn" type="button">收藏夹</button>
+        <span>·</span>
+        <span>内容由 AI 生成，仅供陪伴参考</span>
+      </p>
+    </footer>
+  </div>
+
+  <!-- 首次使用引导 -->
+  <div id="onboarding" class="overlay hidden">
+    <div class="onboard-card">
+      <div class="onboard-emoji">🌱</div>
+      <h1>欢迎来到「懂娃日签」</h1>
+      <p class="onboard-sub">每天一张小卡片，看见孩子此刻的内心</p>
+      <ol class="onboard-steps">
+        <li><b>1</b><span>建好孩子的档案：性别 + 生日（家庭情况可随时设置或跳过）</span></li>
+        <li><b>2</b><span>每天收到一张专属日签，懂他/她正在经历什么</span></li>
+        <li><b>3</b><span>家里有几个孩子，就有几串独立的日签</span></li>
+      </ol>
+      <p class="onboard-note">演示版内置内容引擎，按年龄阶段与主题模拟 AI 每日生成。</p>
+      <div class="onboard-actions">
+        <button id="btn-demo" class="primary-btn" type="button">用示例家庭体验</button>
+        <button id="btn-create" class="secondary-btn" type="button">我自己创建家庭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 家庭档案弹窗 -->
+  <div id="family-modal" class="overlay hidden">
+    <div class="modal-card">
+      <h3>家庭档案</h3>
+      <p class="modal-hint">给每个孩子建一张独立的日签，家里有几个孩子都可以。</p>
+      <div class="family-settings">
+        <div class="setting-group">
+          <p class="setting-label">我是孩子的</p>
+          <div class="seg" role="radiogroup" aria-label="家长角色">
+            <label class="seg-opt"><input type="radio" name="role" value="mom"><span>👩 妈妈</span></label>
+            <label class="seg-opt"><input type="radio" name="role" value="dad"><span>👨 爸爸</span></label>
+          </div>
+        </div>
+        <div class="setting-group">
+          <p class="setting-label">家庭情况（可选）</p>
+          <div class="seg seg-col" role="radiogroup" aria-label="家庭情况">
+            <label class="seg-opt"><input type="radio" name="structure" value="couple"><span>孩子平时由爸爸妈妈一起照顾</span></label>
+            <label class="seg-opt"><input type="radio" name="structure" value="single"><span>孩子主要由我一位家长照顾</span></label>
+            <label class="seg-opt"><input type="radio" name="structure" value="none"><span>暂不设置</span></label>
+          </div>
+        </div>
+        <p class="setting-hint">选择后，日签的称呼和建议会更贴合你们的日常；跳过也完全可以。无论哪种情况，这里只关心怎么让你更懂孩子。</p>
+      </div>
+      <div id="child-list" class="child-list"></div>
+      <form id="child-form" class="child-form">
+        <div class="form-row">
+          <input id="f-name" class="text-input" type="text" maxlength="8" placeholder="孩子昵称，如：小满" autocomplete="off">
+        </div>
+        <div class="gender-row" role="radiogroup" aria-label="孩子性别">
+          <label class="gender-opt"><input type="radio" name="gender" value="boy"><span>👦 男孩</span></label>
+          <label class="gender-opt"><input type="radio" name="gender" value="girl" checked><span>👧 女孩</span></label>
+        </div>
+        <div class="form-row">
+          <input id="f-birthday" class="text-input" type="date" max="">
+        </div>
+        <button id="btn-add-child" class="primary-btn full" type="submit">添加孩子</button>
+      </form>
+      <button id="btn-close-family" class="ghost-btn full" type="button">完成</button>
+    </div>
+  </div>
+
+  <!-- 收藏夹弹窗 -->
+  <div id="archive-modal" class="overlay hidden">
+    <div class="modal-card">
+      <h3>收藏夹</h3>
+      <p class="modal-hint">点亮的日签都在这里，点击任意一条即可回看。</p>
+      <div id="archive-list" class="archive-list"></div>
+      <button id="btn-close-archive" class="primary-btn full" type="button">关闭</button>
+    </div>
+  </div>
+
+  <!-- 内容说明弹窗 -->
+  <div id="note-modal" class="overlay hidden">
+    <div class="modal-card">
+      <h3>关于日签内容</h3>
+      <div class="note-body">
+        <p>日签内容由 AI 基于儿童发展心理学的常见框架生成（如依恋、自我意识、同伴关系、青春期大脑发育等），定位是"陪伴与提醒"，帮助家长每天多理解孩子一点。</p>
+        <p><b>它不能替代专业评估或诊断。</b>如果你发现孩子长期情绪低落、睡眠或食欲明显变化、持续回避社交，或者有任何让你担忧的表现，请及时寻求儿科、心理或精神科专业人士的帮助。</p>
+        <p>我们会持续打磨内容的安全边界：避免贴标签、避免制造焦虑、尊重每个孩子的个体差异。你的反馈也会帮助我们改进。</p>
+      </div>
+      <button id="btn-close-note" class="primary-btn full" type="button">我知道了</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

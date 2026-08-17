@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>懂娃日签 · 海报</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background: #fdf6ec;
+    }
+    .poster {
+      position: relative;
+      width: 1200px;
+      height: 1600px;
+      overflow: hidden;
+      background:
+        radial-gradient(520px 380px at 8% 6%, rgba(255, 226, 190, 0.7), transparent 70%),
+        radial-gradient(460px 340px at 96% 88%, rgba(221, 205, 246, 0.55), transparent 70%),
+        radial-gradient(420px 300px at 92% 12%, rgba(214, 236, 246, 0.55), transparent 70%),
+        linear-gradient(168deg, #fdf6ec 0%, #fbe9d9 46%, #f3e2f0 100%);
+      color: #4a4238;
+    }
+    .blob { position: absolute; border-radius: 50%; pointer-events: none; }
+    .blob.b1 { width: 260px; height: 260px; background: rgba(255, 255, 255, 0.55); top: -70px; right: -60px; }
+    .blob.b2 { width: 340px; height: 340px; background: rgba(255, 255, 255, 0.35); bottom: -120px; left: -90px; }
+    .blob.b3 { width: 90px; height: 90px; background: rgba(232, 161, 79, 0.16); top: 460px; left: 70px; }
+
+    .topbar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 48px 68px 0;
+    }
+    .logo { display: flex; align-items: center; gap: 14px; }
+    .logo-mark {
+      width: 58px; height: 58px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #f5c47f, #e69a3f);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 10px 24px rgba(232, 161, 79, 0.35);
+    }
+    .logo-name { font-size: 38px; font-weight: 800; letter-spacing: 1px; }
+    .logo-sub { font-size: 17px; color: #8a7f70; font-weight: 600; }
+
+    .hero { position: absolute; left: 68px; top: 190px; width: 560px; }
+    .tag-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(232, 161, 79, 0.35);
+      color: #b0713d;
+      font-size: 19px;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 10px 22px;
+      letter-spacing: 0.5px;
+    }
+    h1 {
+      margin-top: 28px;
+      font-size: 78px;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: 2px;
+    }
+    h1 .accent { color: #d97742; }
+    .sub {
+      margin-top: 30px;
+      font-size: 25px;
+      line-height: 1.75;
+      color: #6b6153;
+    }
+    .features { margin-top: 46px; display: flex; flex-direction: column; gap: 22px; }
+    .feat { display: flex; align-items: center; gap: 18px; }
+    .feat-icon {
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(120, 95, 60, 0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      flex: 0 0 auto;
+    }
+    .feat-text { font-size: 22px; font-weight: 600; line-height: 1.5; }
+    .feat-text small { display: block; font-size: 16px; color: #8a7f70; font-weight: 500; margin-top: 2px; }
+
+    .cards { position: absolute; right: 74px; top: 170px; width: 560px; height: 1180px; }
+    .mini-card {
+      position: absolute;
+      width: 340px;
+      border-radius: 30px;
+      padding: 26px 24px 22px;
+      background: linear-gradient(165deg, var(--bg1), var(--bg2));
+      box-shadow: 0 26px 52px rgba(120, 90, 60, 0.2);
+    }
+    .mini-card.c1 { left: 40px; top: 0; transform: rotate(-2.5deg); }
+    .mini-card.c2 { left: 140px; top: 150px; transform: rotate(2deg); z-index: 2; }
+    .mini-card.c3 { left: 40px; top: 300px; transform: rotate(-1.2deg); }
+    .mc-top { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mc-chip {
+      font-size: 13px;
+      font-weight: 700;
+      color: #8a7f70;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+    .mc-illus { display: flex; justify-content: center; margin: 8px 0 4px; }
+    .mc-illus svg { width: 148px; height: 148px; }
+    .mc-title { font-size: 20px; font-weight: 800; line-height: 1.45; }
+    .mc-tip {
+      margin-top: 12px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #5c5346;
+      background: rgba(255, 255, 255, 0.62);
+      border-radius: 15px;
+      padding: 11px 13px;
+    }
+    .floating { position: absolute; font-size: 34px; opacity: 0.9; }
+    .f1 { top: 92px; left: 30px; }
+    .f2 { top: 620px; right: 20px; }
+    .f3 { top: 1030px; left: 120px; }
+    .f4 { top: 1180px; right: 60px; }
+
+    .cta-strip {
+      position: absolute;
+      left: 68px;
+      bottom: 130px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .cta-pill {
+      background: linear-gradient(135deg, #f0b45f, #e69a3f);
+      color: #fff;
+      font-size: 23px;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 18px 40px;
+      box-shadow: 0 14px 30px rgba(232, 161, 79, 0.38);
+      letter-spacing: 1px;
+    }
+    .cta-note { font-size: 17px; color: #8a7f70; font-weight: 600; line-height: 1.6; }
+
+    .bottom {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 30px 68px 34px;
+      border-top: 1px dashed rgba(120, 90, 60, 0.22);
+      background: rgba(255, 255, 255, 0.35);
+    }
+    .bottom-left { font-size: 18px; font-weight: 700; color: #6b6153; display: flex; gap: 26px; }
+    .bottom-right { font-size: 15px; color: #8a7f70; text-align: right; line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <div class="poster" id="poster">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <span class="floating f1">☀️</span>
+    <span class="floating f2">🌱</span>
+    <span class="floating f3">⭐</span>
+    <span class="floating f4">🌈</span>
+
+    <div class="topbar">
+      <div class="logo">
+        <div class="logo-mark">☀️</div>
+        <div>
+          <div class="logo-name">懂娃日签</div>
+          <div class="logo-sub">每天更懂孩子一点</div>
+        </div>
+      </div>
+      <div class="logo-sub">儿童心理成长日签 · 0–18 岁</div>
+    </div>
+
+    <div class="hero">
+      <span class="tag-badge">🧠 儿童发展心理学 · 每天一张</span>
+      <h1>每天更懂<br><span class="accent">孩子</span>一点</h1>
+      <p class="sub">孩子每个阶段在想什么、怕什么、渴望什么，<br>都有一张专属日签，告诉你此刻该怎么回应。</p>
+      <div class="features">
+        <div class="feat">
+          <div class="feat-icon">🧒</div>
+          <div class="feat-text">年龄 × 性别 × 家庭情况 个性化<small>0–18 岁七个发展阶段，日签随成长而变</small></div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">👨‍👩‍👧‍👦</div>
+          <div class="feat-text">多孩家庭，每个孩子各有独立日签<small>几个孩子，就点亮几串专属日签</small></div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">🌈</div>
+          <div class="feat-text">治愈系插画 + 暖心建议<small>可收藏、可保存分享，陪孩子一起长大</small></div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">🏠</div>
+          <div class="feat-text">家庭情况可选 · 不贴标签<small>单亲/双亲都能安心使用，理解第一</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards" id="cards">
+      <div class="mini-card c1" id="card1"></div>
+      <div class="mini-card c2" id="card2"></div>
+      <div class="mini-card c3" id="card3"></div>
+    </div>
+
+    <div class="cta-strip">
+      <span class="cta-pill">开始体验 →</span>
+      <span class="cta-note">网页版 MVP 已上线<br>浏览器打开项目 index.html</span>
+    </div>
+
+    <div class="bottom">
+      <div class="bottom-left">
+        <span>☀️ 懂娃日签</span>
+        <span>🧒 多孩独立日签</span>
+        <span>🌱 每天一点理解</span>
+      </div>
+      <div class="bottom-right">
+        内容由 AI 生成 · 仅供陪伴参考，不替代专业评估<br>
+        「懂娃日签」· 儿童心理成长日签
+      </div>
+    </div>
+  </div>
+
+  <script src="engine.js"></script>
+  <script>
+    (function () {
+      var cards = [
+        {
+          el: 'card1',
+          stage: 'infant',
+          chip1: '🧸 安全感',
+          chip2: '婴儿期 · 8 个月',
+          title: '她正在心里种下「世界是安全的」',
+          tip: '💡 先回应一句"妈妈在呢"，再去判断她想要什么。',
+          scene: 'moon'
+        },
+        {
+          el: 'card2',
+          stage: 'preschool',
+          chip1: '🎈 想象力',
+          chip2: '学龄前期 · 3 岁',
+          title: '她的脑子里，住着一个魔法世界',
+          tip: '💡 今天陪她认真玩一次"假装游戏"，别纠正逻辑。',
+          scene: 'balloon'
+        },
+        {
+          el: 'card3',
+          stage: 'preteen',
+          chip1: '👫 同伴圈',
+          chip2: '前青春期 · 10 岁',
+          title: '他把秘密，交给了朋友',
+          tip: '💡 尊重他的秘密，同时让他知道：你想说时，我随时在。',
+          scene: 'hands'
+        }
+      ];
+      cards.forEach(function (c) {
+        var stage = Engine.STAGES.filter(function (s) { return s.key === c.stage; })[0];
+        var el = document.getElementById(c.el);
+        if (!stage || !el) return;
+        var p = stage.palette;
+        el.style.setProperty('--bg1', p.bg1);
+        el.style.setProperty('--bg2', p.bg2);
+        el.style.setProperty('--deep', p.deep);
+        el.innerHTML =
+          '<div class="mc-top"><span class="mc-chip">' + c.chip1 + '</span><span class="mc-chip">' + c.chip2 + '</span></div>' +
+          '<div class="mc-illus">' + Engine.sceneSVG(c.scene, p) + '</div>' +
+          '<div class="mc-title">' + c.title + '</div>' +
+          '<div class="mc-tip">' + c.tip + '</div>';
+      });
+    })();
+  </script>
+</body>
+</html>

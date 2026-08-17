@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+*.zip
+.env
+懂娃日签-MVP预览/
